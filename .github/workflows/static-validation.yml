@@ -1,0 +1,22 @@
+name: static-validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Shell syntax
+        run: bash -n install_vpn.sh create_user.sh
+      - name: ShellCheck
+        run: shellcheck -S warning install_vpn.sh create_user.sh || true
+      - name: Python syntax
+        run: python -m py_compile speedtest.py
